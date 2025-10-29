@@ -1,0 +1,186 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background: linear-gradient(135deg, #1e1e2f, #3b3b98);
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .home-container {
+        background: #fff;
+        border-radius: 20px;
+        padding: 40px 50px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        max-width: 600px;
+        width: 90%;
+        text-align: center;
+    }
+
+    h2 {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    p {
+        color: #555;
+        margin-bottom: 20px;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+
+    .card {
+        background: #f9f9ff;
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        padding: 1.8rem;
+        text-align: center;
+    }
+
+    .card h3 {
+        color: #007bff;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .card p {
+        color: #555;
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+    }
+
+    .card a {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        background: linear-gradient(90deg, #3b3b98, #4b6cb7);
+        color: white;
+        border: none;
+        margin-top: 15px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .btn-danger {
+        background: linear-gradient(90deg, #e74c3c, #c0392b);
+        color: white;
+        border: none;
+    }
+
+    .btn-primary {
+        background: linear-gradient(90deg, #3b3b98, #4b6cb7);
+        color: white;
+        border: none;
+        margin-top: 15px;
+    }
+
+    form {
+        margin-top: 25px;
+        text-align: left;
+    }
+
+    label {
+        font-weight: 500;
+        color: #333;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    select, input[type="text"], input[type="email"], input[type="password"] {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-size: 15px;
+    }
+
+    select:focus, input:focus {
+        border-color: #3b3b98;
+        box-shadow: 0 0 0 3px rgba(59, 59, 152, 0.2);
+        outline: none;
+    }
+
+    button {
+        background: linear-gradient(90deg, #3b3b98, #4b6cb7);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 600;
+        width: 100%;
+        cursor: pointer;
+    }
+
+    .logout, .login {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        font-size: 14px;
+    }
+</style>
+
+<div class="home-container">
+    {% if app.user %}
+        <a href="{{ path('app_logout') }}" class="btn btn-danger logout">Se déconnecter</a>
+    {% else %}
+        <a href="{{ path('app_login') }}" class="btn btn-danger login">Se connecter</a>
+    {% endif %}
+
+    {% if is_granted('ROLE_ADMIN') %}
+        <h2>Bienvenue sur ton espace administrateur</h2>
+    {% else %}
+        <h2>Bienvenue sur ton espace utilisateur</h2>
+    {% endif %}
+
+    <div class="cards">
+        <div class="card">
+            <div class="form-wrapper">
+                <h3>Accéder à un portfolio</h3>
+                <div class="form-wrapper">
+                    {{ include('home/_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+
+        {% if app.user %}
+            <div class="card">
+                <h3>Gérer mes données</h3>
+                <p>Accédez rapidement à la gestion des différents éléments de votre portfolio.</p>
+                <a href="{{ path('app_projet_index') }}">Projets</a>
+                <a href="{{ path('app_competence_index') }}">Compétences</a>
+                <a href="{{ path('app_experience_index') }}">Expériences</a>
+                <a href="{{ path('app_formation_index') }}">Formations</a>
+            </div>
+
+            {% if is_granted('ROLE_ADMIN') %}
+                <div class="card">
+                    <h3>Panneau d'administration</h3>
+                    <p>Gérez les utilisateurs</p>
+                    <a href="{{ path('app_user_index') }}">Utilisateurs</a>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

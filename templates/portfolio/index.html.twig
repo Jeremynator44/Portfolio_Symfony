@@ -1,0 +1,214 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Portfolio de {{ user.prenom }} {{ user.nom }}{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+        min-height: 100vh;
+        color: #333;
+        padding: 40px 0;
+    }
+
+    .portfolio-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        padding: 3rem;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .header h1 {
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+        color: #1a1a1a;
+    }
+
+    .header a {
+        display: inline-block;
+        text-decoration: none;
+        color: #fff;
+        background-color: #007bff;
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        font-weight: 500;
+        left: 9vw;
+        top: 5vw;
+        position: absolute;
+        cursor: pointer;
+    }
+
+    .section {
+        margin-bottom: 3.5rem;
+    }
+
+    .section h2 {
+        font-size: 1.6rem;
+        color: #222;
+        border-left: 5px solid #007bff;
+        padding-left: 10px;
+        margin-bottom: 1.5rem;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .card {
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.2rem;
+    }
+
+    .card img {
+        width: 80%;
+        height: 160px;
+        object-fit: contain;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+    }
+
+    .card h3 {
+        color: #007bff;
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+        text-align: center;
+    }
+
+    .card p {
+        font-size: 0.95rem;
+        text-align: center;
+        color: #555;
+    }
+
+    .competences {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 0.8rem;
+    }
+
+    .competences li {
+        list-style: none;
+        background: #007bff;
+        color: white;
+        border-radius: 20px;
+        padding: 4px 10px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    .no-data {
+        text-align: center;
+        color: #999;
+        font-style: italic;
+    }
+
+    a.btn-link {
+        margin-top: 10px;
+        display: inline-block;
+        text-decoration: none;
+        background: #28a745;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+    }
+</style>
+
+<div class="portfolio-container">
+    <div class="header">
+        <h1>Portfolio de {{ user.prenom }} {{ user.nom }}</h1>
+        <a href="{{ path('app_home') }}">Retour à l'accueil</a>
+    </div>
+
+    <div class="section">
+        <h2>Projets</h2>
+        <div class="cards">
+            {% for projet in projets %}
+                <div class="card">
+                    <img src="data:image/jpeg;base64,{{ projet.imageBase64 }}" alt="{{ projet.titre }}">
+                    <h3>{{ projet.titre }}</h3>
+                    <p>{{ projet.description }}</p>
+                    {% if projet.lien %}
+                        <a href="{{ projet.lien }}" target="_blank" class="btn-link">Voir le projet</a>
+                    {% endif %}
+                    {% if projet.projetCompetences|length > 0 %}
+                        <ul class="competences">
+                            {% for pc in projet.projetCompetences %}
+                                <li>{{ pc.competence.nom }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="no-data">Aucune compétence associée</p>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p class="no-data">Aucun projet</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Expériences</h2>
+        <div class="cards">
+            {% for exp in experiences %}
+                <div class="card">
+                    <h3>{{ exp.poste }} chez {{ exp.entreprise }}</h3>
+                    <p>{{ exp.dateDebut|date('Y-m-d') }} – {{ exp.dateFin|date('Y-m-d') }}</p>
+                    {% if exp.experienceCompetences|length > 0 %}
+                        <ul class="competences">
+                            {% for ec in exp.experienceCompetences %}
+                                <li>{{ ec.competence.nom }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="no-data">Aucune compétence associée</p>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p class="no-data">Aucune expérience</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Formations</h2>
+        <div class="cards">
+            {% for form in formations %}
+                <div class="card">
+                    <h3>{{ form.diplome }} à {{ form.ecole }}</h3>
+                    <p>{{ form.dateDebut|date('Y-m-d') }} – {{ form.dateFin|date('Y-m-d') }}</p>
+                    {% if form.formationCompetences|length > 0 %}
+                        <ul class="competences">
+                            {% for fc in form.formationCompetences %}
+                                <li>{{ fc.competence.nom }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="no-data">Aucune compétence associée</p>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p class="no-data">Aucune formation</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

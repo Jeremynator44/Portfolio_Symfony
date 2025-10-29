@@ -1,0 +1,120 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Formation{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #f5f6fa;
+        color: #333;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: 2rem auto;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        padding: 2rem;
+    }
+
+    h1 {
+        text-align: center;
+        color: #007bff;
+        margin-bottom: 1.5rem;
+    }
+
+    .formation-image {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+    }
+
+    .formation-info p {
+        font-size: 1rem;
+        color: #555;
+        margin-bottom: 0.8rem;
+    }
+
+    .formation-info strong {
+        color: #333;
+    }
+
+    .actions {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 1.5rem;
+    }
+
+    .actions a, .actions button {
+        display: inline-block;
+        padding: 10px 15px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+    }
+
+    button {
+        background: linear-gradient(90deg, #3b3b98, #4b6cb7);
+        color: #fff;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-back {
+        background: linear-gradient(90deg, #95a5a6, #7f8c8d);
+    }
+
+    .btn-edit {
+        background: linear-gradient(90deg, #3b3b98, #4b6cb7);
+    }
+
+    .btn-delete {
+        background: linear-gradient(90deg, #e74c3c, #c0392b);
+    }
+
+    a.btn-link {
+        color: #fff;
+        text-decoration: none;
+    }
+</style>
+
+<div class="container">
+    <h1>Formation</h1>
+
+    <div class="formation-info">
+        <p><strong>Id :</strong> {{ formation.id }}</p>
+        <p><strong>Diplôme :</strong> {{ formation.diplome }}</p>
+        <p><strong>Ecole :</strong> {{ formation.ecole }}</p>
+        <p><strong>Date de Début :</strong> {{ formation.dateDebut ? formation.dateDebut|date('Y-m-d') : 'Non définie' }}</p>
+        <p><strong>Date de Fin :</strong> {{ formation.dateFin ? formation.dateFin|date('Y-m-d') : 'Non définie' }}</p>
+        <p><strong>Compétence :</strong>
+        {% if formation.formationCompetences is not empty %}
+            <ul>
+                {% for fc in formation.formationCompetences %}
+                    <li>{{ fc.competence.nom }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p><em>Aucune compétence associée.</em></p>
+        {% endif %}
+    </div>
+
+    <div class="actions">
+        <a href="{{ path('app_formation_index') }}" class="btn-back">Retour à la liste</a>
+        <a href="{{ path('app_formation_edit', {'id': formation.id}) }}" class="btn-edit">Modifier</a>
+        {{ include('formation/_delete_form.html.twig', {'button_class': 'btn-delete'}) }}
+    </div>
+</div>
+{% endblock %}

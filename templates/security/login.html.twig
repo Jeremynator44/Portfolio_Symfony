@@ -1,0 +1,164 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background: linear-gradient(135deg, #1e1e2f, #3b3b98);
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .btn-home {
+        display: inline-block;
+        background-color: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 0.6rem 1.2rem;
+        text-decoration: none;
+        position: absolute;
+        top: 2vw;
+        left: 2vw;
+    }
+
+    a {
+        display: block;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .login-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        padding: 40px 35px;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    h1 {
+        text-align: center;
+        font-weight: 600;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: 500;
+        color: #444;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 10px 0px 10px 5px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        outline: none;
+        font-size: 15px;
+    }
+
+    input:focus {
+        border-color: #3b3b98;
+        box-shadow: 0 0 0 3px rgba(59, 59, 152, 0.2);
+    }
+
+    .btn-primary {
+        width: 100%;
+        background: linear-gradient(90deg, #3b3b98, #4b6cb7);
+        border: none;
+        border-radius: 8px;
+        padding: 10px;
+        color: white;
+        font-weight: 500;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+    .alert-danger {
+        background: #ffdddd;
+        color: #a33;
+        border: 1px solid #a33;
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .google-btn {
+        display: block;
+        text-align: center;
+        background: white;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 10px;
+        margin-top: 15px;
+        font-weight: 500;
+        color: #555;
+        cursor: pointer;
+    }
+
+    .logout-info {
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .logout-info a {
+        color: #3b3b98;
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .register {
+        width: 380px;
+    }
+</style>
+
+<div class="login-card">
+    <a href="{{ path('app_home') }}" class="btn-home">Retour à l’accueil</a>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+    {% endif %}
+
+    {% if app.user %}
+        <div class="logout-info">
+            Tu es connecté en tant que <strong>{{ app.user.userIdentifier }}</strong><br>
+            <a href="{{ path('app_logout') }}">Se déconnecter</a>
+        </div>
+    {% endif %}
+
+    <h1>Connexion</h1>
+
+    <form method="post" action="{{ path('app_login') }}" data-turbo="false">
+        <label for="username">Email</label>
+        <input type="email" value="{{ last_username }}" name="_username" id="username" autocomplete="email" required autofocus>
+
+        <label for="password">Mot de passe</label>
+        <input type="password" name="_password" id="password" autocomplete="current-password" required>
+
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+        <button class="btn-primary" type="submit">Se connecter</button>
+
+        <a href="{{ path('app_register') }}" class="btn-primary register">
+            Créer un compte
+        </a>
+
+        <a href="{{ path('hwi_oauth_service_redirect', {'service': 'google'}) }}" class="google-btn">
+            Se connecter avec Google
+        </a>
+
+    </form>
+</div>
+{% endblock %}

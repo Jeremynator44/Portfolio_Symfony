@@ -1,0 +1,123 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un compte{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background: linear-gradient(135deg, #1e1e2f, #3b3b98);
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .btn-home {
+        display: inline-block;
+        background-color: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 0.6rem 1.2rem;
+        text-decoration: none;
+        position: absolute;
+        top: 2vw;
+        left: 2vw;
+    }
+
+    a {
+        text-decoration: none;
+        color: #3b3b98;
+    }
+
+    .register-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        padding: 40px 35px;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    h1 {
+        text-align: center;
+        font-weight: 600;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: 500;
+        color: #444;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 10px 0px 10px 5px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        outline: none;
+        font-size: 15px;
+    }
+
+    input:focus {
+        border-color: #3b3b98;
+        box-shadow: 0 0 0 3px rgba(59, 59, 152, 0.2);
+    }
+
+    .btn-primary {
+        width: 100%;
+        background: linear-gradient(90deg, #3b3b98, #4b6cb7);
+        border: none;
+        border-radius: 8px;
+        padding: 10px;
+        color: white;
+        font-weight: 500;
+        margin-top: 20px;
+        cursor: pointer;
+        text-align: center;
+        display: block;
+    }
+
+    .alert-danger {
+        background: #ffdddd;
+        color: #a33;
+        border: 1px solid #a33;
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 15px;
+        display: block;
+    }
+</style>
+
+<div class="register-card">
+    <a href="{{ path('app_home') }}" class="btn-home">Retour à l’accueil</a>
+
+    <h1>Créer un compte</h1>
+
+    {{ form_start(registrationForm) }}
+
+        {{ form_row(registrationForm.nom) }}
+        {{ form_row(registrationForm.prenom) }}
+        {{ form_row(registrationForm.email) }}
+        {{ form_row(registrationForm.plainPassword, { label: 'Mot de passe' }) }}
+        {{ form_row(registrationForm.agreeTerms) }}
+
+        <button type="submit" class="btn-primary">Créer mon compte</button>
+
+        <a href="{{ path('app_login') }}" class="login-link">Déjà un compte ? Se connecter</a>
+
+    {{ form_end(registrationForm) }}
+</div>
+{% endblock %}
